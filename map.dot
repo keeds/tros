@@ -1,0 +1,205 @@
+digraph {
+    layout="dot"
+    label="The Rings of Saturn (W.G. Sebald) v0.1"
+    labelloc="t"
+    splines=true
+    fontsize="30"
+    penwidth=1.0
+    rankdir=TB
+
+    # UK locations
+    node [shape="box", color=green]
+    "UK Locations";
+    Norwich -> Somerleyton -> Lowestoft;
+    Lowestoft -> "Benacre Broad" -> Covehithe;
+    Covehithe -> Southwold -> Walberswick;
+    Walberswick -> Dunwich -> Middleton;
+    Middleton -> Southwold;
+    Southwold -> Woodbridge
+    Woodbridge -> Boulge -> Woodbridge;
+    Woodbridge -> "Shingle Street" -> Orford;
+    Orford -> Woodbridge -> Yoxford;
+    Yoxford -> Harleston -> "The Saints";
+    "The Saints" -> Ditchingham -> Norwich
+
+    # Aldeburgh -> Orford
+    # Rendlesham -> Woodbridge;
+    # Boulge -> Yoxford;
+    # Yoxford -> Harleston;
+    # Harleston -> Ditchingham -> Norwich;
+
+    # People
+    node [shape="circle", color=brown]
+    People;
+    Browne [label="Sir\nThomas\nBrowne"];
+    Conrad [label="Joseph\nConrad"];
+    Casement [label="Roger\nCasement"];
+    FitzGerald [label="Edward\nFitzGerald"];
+    Hamburger [label="Michael\nHamburger"];
+    LeStrange [label="Major\nLe Strange"];
+    Cornelius;
+    Huguenots;
+    Legion;
+    Swinburnes [label="The\nSwinburnes"];
+    Rembrandt;
+    Quilter [label="Cuthbert\nQuilter"];
+    Abrahams [label="Thomas\nAbrahams"];
+    Chateaubriand [label="Vicomte\nde Chateaubriand"];
+
+    node [shape="box", color=lightpink]
+    Voyager [label="Voyager II"];
+    Jerusalem [label="Jerusalem\n(model of)"];
+    "Silk Worm";
+    Sugar;
+
+    # Theme locations
+    node [shape="box", color=yellow]
+    "Locations";
+    China;
+    Antwerp;
+    Congo;
+    Belgium;
+    Waterloo;
+    "Bergen Belsen";
+    Ireland;
+    Dresden;
+    "The Hague";
+    Nazi [label="Nazi Germany"];
+    "Sailors Reading Room";
+    Amsterdam;
+    Celle;
+
+    # Theme events
+    node [shape="box", color=plum]
+    "Theme events";
+    "Battle of Sole Bay";
+    "Allied Carpet Bombing";
+    "Boxer Revolution";
+    "Holocaust";
+
+    # Major Themes
+    node [shape="ellipse", color=purple, fontsize="20", penwidth=1.5]
+    "Major Themes";
+    Decay;
+    War;
+    Silk;
+    Death;
+    Religion;
+    Colonialism;
+    
+    # Themes
+    node [shape="ellipse", color=orange, fontsize="10", penwidth=1.0]
+    Themes;
+    Exile;
+    Suffering;
+    Memory;
+    Amnesia;
+    Art;
+    Tea;
+
+    # Connections
+    Browne -> Silk;
+    Browne -> Amsterdam;
+    Browne -> Celle;
+    Celle -> Nazi;
+    Amsterdam -> Rembrandt;
+    Rembrandt -> Art;
+    China -> Silk -> "Silk Worm";
+    China -> Antwerp;
+    "Allied Carpet Bombing" -> Dresden;
+    Waterloo -> War;
+    Lowestoft -> Herring -> Death;
+    "Benacre Broad" -> LeStrange -> "Bergen Belsen";
+    War -> Memory -> Amnesia;
+    Sugar -> Colonialism;
+
+    Silk -> Suffering;
+    War -> Suffering;
+    War -> Death;
+    Exile -> Suffering;
+    Norwich -> Browne;
+    Huguenots -> Norwich;
+    Huguenots -> Religion;
+    Somerleyton -> "Allied Carpet Bombing";
+    Lowestoft -> Decay;
+    Covehithe -> Legion -> Death;
+    Legion -> Religion;
+    Walberswick -> China;
+    Southwold -> "Sailors Reading Room";
+    "Sailors Reading Room" -> War -> Voyager;
+    Southwold -> Browne;
+    Southwold -> Casement -> Conrad -> Congo -> Belgium -> Waterloo;
+    Southwold -> "The Hague" -> Religion;
+    Southwold -> Cornelius;
+    Cornelius -> Sugar;
+    Congo -> Colonialism;
+    Congo -> Death;
+    China -> Colonialism;
+    Colonialism -> Suffering;
+    Southwold -> "Battle of Sole Bay" -> War;
+    Huguenots -> Silk;
+    Huguenots -> Exile;
+    Conrad -> Exile;
+    Dunwich -> Dresden -> War;
+    Dunwich -> Decay;
+    Dunwich -> Swinburnes;
+    Dunwich -> Maze -> Somerleyton;
+    Maze -> Memory;
+    Boulge -> FitzGerald -> Decay;
+    FitzGerald -> Tea;
+    Orford -> Decay;
+    Orford -> War;
+    Rendlesham -> Decay;
+    Middleton -> Hamburger;
+    Hamburger -> Memory;
+    Hamburger -> Exile;
+    Hamburger -> Decay;
+    Hamburger -> Tea;
+
+    Woodbridge -> Ireland;
+    Ireland -> War;
+    Ireland -> Decay;
+    Casement -> Congo;
+    Casement -> Ireland;
+    Casement -> Colonialism;
+    Casement -> "The Hague";
+    Casement -> Belgium;
+    Casement -> Exile;
+    "The Hague" -> Colonialism;
+    China -> "Boxer Revolution" -> War;
+    "Bergen Belsen" -> Holocaust -> Death;
+    "Bergen Belsen" -> Death;
+    Nazi -> Holocaust;
+    Nazi -> "Silk Worm";
+    Holocaust -> Religion;
+    Holocaust -> Suffering;
+    Nazi -> War;
+    Browne -> Decay;
+    Religion -> Art;
+    Sugar -> Art;
+
+    "Shingle Street" -> Quilter -> War;
+    Yoxford -> Abrahams;
+    Abrahams -> Jerusalem -> Religion;
+
+    "The Saints" -> Chateaubriand;
+    Chateaubriand -> Exile;
+    Chateaubriand -> War;
+    Chateaubriand -> Colonialism;
+    Chateaubriand -> Memory;
+
+    Ditchingham -> Death;
+
+    subgraph cluster_key {
+        label = "Key"
+        margin=30
+        style="invis"
+        People;
+        Locations;
+        "Theme events";
+        "Major Themes";
+        "Themes";
+        "UK Locations"
+    }
+
+}

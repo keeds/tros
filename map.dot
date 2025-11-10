@@ -22,12 +22,6 @@ digraph {
     Yoxford -> Harleston -> "The Saints";
     "The Saints" -> Ditchingham -> Norwich
 
-    # Aldeburgh -> Orford
-    # Rendlesham -> Woodbridge;
-    # Boulge -> Yoxford;
-    # Yoxford -> Harleston;
-    # Harleston -> Ditchingham -> Norwich;
-
     # People
     node [shape="circle", color=brown]
     People;
